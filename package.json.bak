@@ -1,0 +1,59 @@
+{
+  "name": "surveys-backend",
+  "version": "1.0.0",
+  "description": "Backend for The-Survey's app",
+  "license": "ISC",
+  "author": "Rafał Falandys",
+  "type": "commonjs",
+  "main": "dist/server.js",
+  "scripts": {
+    "start": "node dist/server.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "build": "tsc",
+    "debug": "ndb src/server.ts",
+    "start:prod": "NODE_ENV=production node dist/server.js",
+    "import": "ts-node-dev dev-data/import-dev-data.ts --import",
+    "delete": "ts-node-dev dev-data/import-dev-data.ts --delete"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/hpp": "^0.2.7",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^25.0.5",
+    "eslint": "^8.57.0",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "eslint-plugin-react": "^7.33.2",
+    "parcel-bundler": "^1.12.5",
+    "prettier": "^3.2.5",
+    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=10.0.0"
+  },
+  "targets": {
+    "default": {
+      "distDir": "./output"
+    }
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^8.2.1",
+    "express-validator": "^7.3.1",
+    "helmet": "^8.1.0",
+    "hpp": "^0.2.3",
+    "mongoose": "^9.1.2",
+    "morgan": "^1.10.1",
+    "xss-clean": "^0.1.4"
+  }
+}

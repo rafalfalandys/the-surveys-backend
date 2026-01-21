@@ -1,0 +1,106 @@
+[
+  {
+    "title": "Customer Satisfaction Survey",
+    "settings": {
+      "description": "Please help us improve by answering a few questions about your experience.",
+      "questionsPerPage": 3,
+      "validationType": "disableButtons"
+    },
+    "questions": [
+      {
+        "question": "How satisfied are you with our service?",
+        "required": true,
+        "questionId": 1,
+        "type": "scale",
+        "length": 5,
+        "legendLow": "Very Unsatisfied",
+        "legendHigh": "Very Satisfied"
+      },
+      {
+        "question": "Which features do you use most?",
+        "required": true,
+        "questionId": 2,
+        "type": "multi",
+        "answers": [
+          {
+            "answer": "Feature A",
+            "options": { "isOpen": false, "endsSurvey": false, "limit": 20 }
+          },
+          {
+            "answer": "Feature B",
+            "options": { "isOpen": false, "endsSurvey": false, "limit": 20 }
+          },
+          {
+            "answer": "Feature C",
+            "options": { "isOpen": false, "endsSurvey": false, "limit": 20 }
+          },
+          {
+            "answer": "Other (please specify)",
+            "options": { "isOpen": true, "endsSurvey": false, "limit": 50 }
+          }
+        ],
+        "shuffleAnswers": false
+      },
+      {
+        "question": "Any additional comments?",
+        "required": false,
+        "questionId": 3,
+        "type": "open",
+        "limit": 500,
+        "uploadImg": false
+      }
+    ]
+  },
+  {
+    "title": "Product Feedback Survey",
+    "settings": {
+      "description": "We value your feedback! This survey will take less than 2 minutes.",
+      "questionsPerPage": 2,
+      "validationType": "flagRed"
+    },
+    "questions": [
+      {
+        "question": "How would you rate our new product?",
+        "required": true,
+        "questionId": 101,
+        "type": "single",
+        "answers": [
+          {
+            "answer": "Excellent",
+            "options": { "isOpen": false, "endsSurvey": false, "limit": 20 }
+          },
+          {
+            "answer": "Good",
+            "options": { "isOpen": false, "endsSurvey": false, "limit": 20 }
+          },
+          {
+            "answer": "Average",
+            "options": { "isOpen": false, "endsSurvey": false, "limit": 20 }
+          },
+          {
+            "answer": "Poor",
+            "options": { "isOpen": false, "endsSurvey": false, "limit": 20 }
+          }
+        ],
+        "shuffleAnswers": false
+      },
+      {
+        "question": "When did you first use our product?",
+        "required": true,
+        "questionId": 102,
+        "type": "date",
+        "minDate": "2024-01-01",
+        "maxDate": "today"
+      },
+      {
+        "question": "How likely are you to recommend us?",
+        "required": true,
+        "questionId": 103,
+        "type": "scale",
+        "length": 10,
+        "legendLow": "Not Likely",
+        "legendHigh": "Very Likely"
+      }
+    ]
+  }
+]
