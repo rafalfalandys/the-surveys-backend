@@ -7,7 +7,8 @@ import rateLimit from "express-rate-limit";
 import AppError from "./utils/appError";
 import globalErrorHandler from "./controllers/errorController";
 import surveyRouter from "./routes/surveyRoutes";
-import corsConfig from "./middleware/corsConfig";
+// import corsConfig from "./middleware/corsConfig";
+const cors = require("cors");
 
 const app = express();
 
@@ -34,7 +35,7 @@ app.use(express.json({ limit: "10mb" }));
 app.use(hpp());
 
 // Setup cors
-app.use(corsConfig);
+app.use(cors());
 
 // add time to each request
 app.use((req: Request, res: Response, next: NextFunction) => {

@@ -1,3 +1,5 @@
+// cors config is not used after all, because of AWS setup
+
 import cors from "cors";
 
 const corsOptions: cors.CorsOptions = {

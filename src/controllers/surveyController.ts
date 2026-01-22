@@ -5,7 +5,7 @@ import AppError from "../utils/appError";
 import APIFeatures from "../utils/apiFeatures";
 import { SurveyDocument } from "../types/survey.types";
 
-// GET /api/v1/surveys
+// GET /surveys
 export const getAllSurveys = catchAsync(async (req, res) => {
   const queryWithDefaultSort = { ...req.query };
 
@@ -40,7 +40,7 @@ export const getAllSurveys = catchAsync(async (req, res) => {
   });
 });
 
-// GET /api/v1/surveys/:id
+// GET /surveys/:id
 export const getSurvey = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
     const survey = await Survey.findById(req.params.id);
@@ -58,7 +58,7 @@ export const getSurvey = catchAsync(
   },
 );
 
-// POST /api/v1/surveys
+// POST /surveys
 export const createSurvey = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
     const newSurvey = await Survey.create(req.body);
@@ -72,7 +72,7 @@ export const createSurvey = catchAsync(
   },
 );
 
-// PATCH /api/v1/surveys/:id
+// PATCH /surveys/:id
 export const updateSurvey = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
     const survey = await Survey.findByIdAndUpdate(req.params.id, req.body, {
@@ -93,7 +93,7 @@ export const updateSurvey = catchAsync(
   },
 );
 
-// DELETE /api/v1/surveys/:id
+// DELETE /surveys/:id
 export const deleteSurvey = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
     const survey = await Survey.findByIdAndDelete(req.params.id);

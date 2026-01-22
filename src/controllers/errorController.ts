@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import AppError from "../utils/appError";
 
-// Extended MongoDB error interface
 interface MongoError extends Error {
   path?: string;
   value?: any;
@@ -10,39 +9,27 @@ interface MongoError extends Error {
   errors?: any;
 }
 
-/**
- * Handle MongoDB CastError (invalid ID format)
- * Example: "/api/surveys/invalid-id" → "Invalid _id: invalid-id"
- */
+// invalid id
 const handleCastErrorDB = (err: MongoError): AppError => {
   const message = `Invalid ${err.path}: ${err.value}.`;
   return new AppError(message, 400);
 };
 
-/**
- * Handle MongoDB duplicate key error (code 11000)
- * Occurs when trying to insert duplicate values for unique fields
- */
+// duplicate key
 const handleDuplicateFieldsDB = (err: MongoError): AppError => {
   const value = err.errmsg?.match(/(["'])(\\?.)*?\1/)?.[0];
   const message = `Duplicate field value: ${value}. Please use another value!`;
   return new AppError(message, 400);
 };
 
-/**
- * Handle Mongoose validation errors
- * Combines all validation error messages into one response
- */
+// validation error
 const handleValidationErrorDB = (err: MongoError): AppError => {
   const errors = Object.values(err.errors || {}).map((el: any) => el.message);
   const message = `Invalid input data. ${errors.join(". ")}`;
   return new AppError(message, 400);
 };
 
-/**
- * Send detailed error in development mode
- * Includes full error object, message, and stack trace
- */
+// dev mode error details
 const sendErrorDev = (err: any, res: Response): void => {
   res.status(err.statusCode).json({
     status: err.status,
@@ -52,25 +39,16 @@ const sendErrorDev = (err: any, res: Response): void => {
   });
 };
 
-/**
- * Send minimal error in production mode
- * Only sends user-friendly messages for operational errors
- * Hides implementation details for security
- */
+// uder friendly error details in prod
 const sendErrorProd = (err: AppError, res: Response): void => {
-  // Operational, trusted error: send message to client
   if (err.isOperational) {
     res.status(err.statusCode).json({
       status: err.status,
       message: err.message,
     });
-
-    // Programming or other unknown error: don't leak error details
   } else {
-    // 1) Log error for debugging
     console.error("ERROR:", err);
 
-    // 2) Send generic message to client
     res.status(500).json({
       status: "error",
       message: "Something went very wrong!",
@@ -78,11 +56,7 @@ const sendErrorProd = (err: AppError, res: Response): void => {
   }
 };
 
-/**
- * Global error handling middleware
- * Catches all errors from async route handlers
- * Transforms database errors and sends appropriate responses
- */
+// global error handling middleware
 export default (
   err: any,
   req: Request,
